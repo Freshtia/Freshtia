@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freshtia | Surplus food for students in Ioannina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap nav">
+    <a href="#" class="logo"><img src="logo.png" alt=""> Freshtia</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#providers">Food providers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <h1>Good food shouldn’t be wasted.</h1>
+        <p>Freshtia connects food businesses in Ioannina with students, so unsold food is eaten instead of thrown away.</p>
+        <p> </p>
+        <p>Why Freshtia? It's free. It's healthy. It's us</p>
+        <p> </p>
+        <p>Freshtia is a fully student led initiative, made by students for students.</p>
+        <a class="button" href="#contact">Join Freshtia</a>
+      </div>
+
+      <div class="ticket" aria-live="polite">
+        <p class="small">Example pickup</p>
+        <h2 id="demo-title">A tray of food, near closing time</h2>
+        <p id="demo-text">A cookhouse posts its unsold tray in the app.</p>
+        <div id="demo-qr" class="qr" hidden></div>
+        <button id="demo-button" class="button">Reserve it</button>
+      </div>
+    </section>
+
+    <section id="how" class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>A business posts</h3><p>Near closing, the provider adds its surplus food to the app.</p></li>
+        <li><h3>A student reserves</h3><p>Students see what’s available and claim it.</p></li>
+        <li><h3>A QR code confirms</h3><p>The student shows the code, the provider scans it, and the food changes hands.</p></li>
+      </ol>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Our vision</h2>
+        <p>Our aim isn't just to provide students with free food. Is to put a stop on food waste. Our next goal is to place fridges where restaurants and supermarkets can leave surplus food, which students, can unlock with an NFC card. Easier. Faster. Fresher</p>
+      </div>
+    </section>
+
+    <section id="providers" class="wrap two">
+      <div>
+        <h2>For food businesses</h2>
+        <p>Have food left at the end of the day? Post it and let a student nearby collect it.</p>
+      </div>
+      <div>
+        <h2>For sponsors</h2>
+        <p>Help us bring the first fridges to Ioannina. We’re looking for local and Greek supporters.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap">
+      <h2>Get in touch</h2>
+      <form id="contact-form">
+        <label>Your name <input id="name" required></label>
+        <label>I am a
+          <select id="role">
+            <option>Student</option>
+            <option>Food business</option>
+            <option>Sponsor</option>
+          </select>
+        </label>
+        <label>Message <textarea id="message" rows="4" required></textarea></label>
+        <button class="button" type="submit">Write email</button>
+        <p id="form-note" class="small" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap small">© 2026 Freshtia. All rights reserved.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

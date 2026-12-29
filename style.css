@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+  --bg: #eef6f0;
+  --card: #ffffff;
+  --ink: #131235;
+  --accent: #c81c1c;
+  --on-accent: #ffffff;
+  --band: #f4cf52;
+  --on-band: #161235;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f1328;
+    --card: #1b183a;
+    --ink: #e8f3ec;
+    --accent: #e73030;
+    --on-accent: #1d0d07;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 1.05rem/1.6 "Commissioner", system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+section { padding-top: 72px; padding-bottom: 72px; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; font-weight: 800; margin-bottom: 24px; }
+h2 { font-size: 1.8rem; line-height: 1.2; margin-bottom: 16px; }
+p { max-width: 60ch; }
+.small { font-size: .9rem; }
+
+.nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; padding-bottom: 20px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 800; text-decoration: none; color: red; }
+.logo img { width: 40px; height: 40px; object-fit: contain; }
+nav { display: flex; flex-wrap: wrap; gap: 20px; }
+
+.hero, .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; align-items: center; }
+
+.button { display: inline-block; margin-top: 24px; padding: 12px 24px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: 600 1rem "Commissioner", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Pickup ticket */
+.ticket { background: var(--card); padding: 32px; border: 2px dashed var(--ink); border-radius: 20px; }
+.qr { width: 150px; margin-top: 20px; display: grid; grid-template-columns: repeat(10, 1fr); background: #fff; padding: 10px; }
+.qr[hidden] { display: none; }
+.qr span { aspect-ratio: 1; }
+.qr span.on { background: #000; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px; padding-left: 20px; }
+.steps li::marker { font-weight: 800; color: var(--accent); }
+
+.band { background: var(--band); color: var(--on-band); }
+
+form { display: grid; gap: 16px; max-width: 520px; }
+label { display: grid; gap: 4px; font-weight: 600; }
+input, select, textarea { width: 100%; padding: 10px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--ink); border-radius: 6px; }
+form .button { margin-top: 0; justify-self: start; }
+footer { padding-bottom: 32px; }

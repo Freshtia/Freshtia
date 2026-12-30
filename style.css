@@ -23,7 +23,7 @@ html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--ink); font: 1.05rem/1.6 "Commissioner", system-ui, sans-serif; }
 a { color: inherit; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-section { padding-top: 72px; padding-bottom: 72px; }
+section { padding-top: 250px; padding-bottom: 250px; }
 h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; font-weight: 800; margin-bottom: 24px; }
 h2 { font-size: 1.8rem; line-height: 1.2; margin-bottom: 16px; }
 p { max-width: 60ch; }
@@ -56,3 +56,25 @@ label { display: grid; gap: 4px; font-weight: 600; }
 input, select, textarea { width: 100%; padding: 10px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--ink); border-radius: 6px; }
 form .button { margin-top: 0; justify-self: start; }
 footer { padding-bottom: 32px; }
+
+#providers { align-items: stretch; }
+#providers > div {
+  background: color-mix(in srgb, var(--bg) 82%, #2c77fa);
+  padding: 32px;
+  border-radius: 20px;
+}
+ 
+#providers { padding-top: 100px; }
+#contact { padding-top: 100px; }
+
+/* Space around the Join Freshtia button */
+.hero .button[href="#contact"] {
+  margin-top: 40px;
+  margin-bottom: 140px;
+}
+#why { padding-bottom: 45px; }
+
+#how { padding-bottom: 80px; }
+
+.button { transition: transform .2s, filter .2s; }
+.button:hover { transform: translateY(-3px); filter: brightness(1.1); }

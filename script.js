@@ -29,15 +29,30 @@ button.addEventListener("click", () => {
   button.textContent = stage.button;
   qr.hidden = !stage.showQr;
 });
+// Contact form: sends the message through Formspree
+const FORM_URL = "https://formspree.io/f/mnpvwlvr";
 
-// Contact form: opens the visitor's email app
-document.getElementById("contact-form").addEventListener("submit", (event) => {
+const form = document.getElementById("contact-form");
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const name = document.getElementById("name").value;
-  const role = document.getElementById("role").value;
-  const message = document.getElementById("message").value;
-  const subject = encodeURIComponent(`Freshtia: ${role} - ${name}`);
-  const body = encodeURIComponent(`${message}\n\n${name}`);
-  window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-  document.getElementById("form-note").textContent = `Your email app should open. If it doesn't, write to ${EMAIL}.`;
+  const note = document.getElementById("form-note");
+  const value = (id) => document.getElementById(id).value;
+  note.textContent = "Sending...";
+  try {
+    const response = await fetch(FORM_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: value("name"),
+        email: value("email"),
+        role: value("role"),
+        message: value("message")
+      })
+    });
+    if (!response.ok) throw new Error();
+    note.textContent = "Thank you, your message was sent.";
+    form.reset();
+  } catch {
+    note.textContent = "Sorry, the message wasn't sent. Please try again."; 
+  }
 });
